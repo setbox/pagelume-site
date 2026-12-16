@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - "release/v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Publish the release and remove the temporary branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          tag="${BRANCH#release/}"
+          (cd release && sha256sum --check checksums.txt)
+          options=()
+          case "$tag" in *-*) options+=(--prerelease) ;; esac
+          gh release create "$tag" release/* --target master --title "Pagelume $tag" \
+            --notes "Para instalar, siga os passos em https://setbox.github.io/pagelume-site/#baixar" "${options[@]}"
+          git push origin --delete "$BRANCH"
