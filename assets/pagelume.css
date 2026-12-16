@@ -34,6 +34,7 @@ button, input, select, textarea { font: inherit; caret-color: var(--ambar); }
 
 .topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; max-width: var(--largura); margin: 0 auto; padding: 20px var(--margem) 0; }
 .marca { font-size: 34px; line-height: 1; font-weight: 600; color: var(--branco); text-decoration: none; }
+.marca img { display: inline-block; width: auto; height: 1.42em; vertical-align: -.51em; }
 .menu { display: flex; gap: 32px; }
 .menu a, .topo-fim a { display: flex; align-items: center; min-height: 44px; color: var(--branco); text-decoration: none; }
 .menu a:hover, .topo-fim a:hover { color: var(--ambar); }
@@ -290,7 +291,7 @@ a.linha-rotulo:hover { color: var(--ambar); }
   .topo { padding-top: 14px; }
   .topo .menu { display: none; }
   .topo-fim { gap: 16px; font-size: 16px; }
-  .marca { font-size: 28px; }
+  .marca { font-size: 24px; }
   .avisos { right: 20px; bottom: 20px; }
   body:has(.barra) .avisos { bottom: 88px; }
   .tela { padding-top: 24px; padding-bottom: 56px; }
