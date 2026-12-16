@@ -62,10 +62,36 @@ button, input, select, textarea { font: inherit; caret-color: var(--ambar); }
 .abas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; color: var(--branco); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .abas a[aria-current="page"] { background: var(--ambar); color: var(--tinta); }
 
-.grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; margin-top: 88px; }
-.grade .bolinha { --tamanho: 110px; }
-.grade-densa { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 40px 16px; margin-top: 48px; }
-.grade-densa .bolinha { --tamanho: 69px; }
+.capa {
+  --capa: 132px;
+  --q: calc(0.09 + 0.91 * pow(clamp(0, var(--p), 100) / 100, 0.6));
+  display: block; flex: none; box-sizing: border-box; width: var(--capa); aspect-ratio: 2 / 3; border-radius: calc(var(--capa) * .03);
+  box-shadow:
+    0 0 calc(var(--capa) * .16 * var(--q)) calc(var(--capa) * .035 * var(--q)) rgb(255 214 150 / calc(.95 * var(--q))),
+    0 0 calc(var(--capa) * .5 * var(--q)) calc(var(--capa) * .09 * var(--q)) rgb(255 160 84 / calc(.62 * var(--q)));
+  transition: --p 600ms ease-out;
+}
+.capa img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; filter: brightness(calc(.6 + .4 * var(--q))); }
+.capa[data-estado] { box-shadow: none; }
+.capa[data-estado] img { filter: brightness(.5) saturate(.7); }
+.capa[data-vazia] {
+  --ponto: max(2px, calc(var(--capa) / 33));
+  --cor: color-mix(in srgb, var(--ambar) calc(100% * var(--q)), var(--linha));
+  --lado: var(--cor) 0 var(--ponto), transparent var(--ponto) calc(2 * var(--ponto));
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--lado)) 0 0 / 100% var(--ponto) no-repeat,
+    repeating-linear-gradient(90deg, var(--lado)) 0 100% / 100% var(--ponto) no-repeat,
+    repeating-linear-gradient(0deg, var(--lado)) 0 0 / var(--ponto) 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--lado)) 100% 0 / var(--ponto) 100% no-repeat,
+    var(--noite);
+}
+.capa[data-vazia][data-estado] { --cor: var(--linha); }
+
+.grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 64px 32px; margin-top: 72px; }
+.grade .capa { --capa: 176px; }
+.grade-densa { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 16px; margin-top: 44px; }
+.grade-densa .capa { --capa: 132px; }
 .livro { display: grid; justify-items: center; align-content: start; gap: 24px; color: var(--branco); font-size: 19px; line-height: 1.15; text-align: center; text-decoration: none; text-wrap: balance; overflow-wrap: anywhere; }
 .livro > span:last-child { max-width: 236px; }
 .grade-densa .livro { gap: 16px; font-size: 16px; }
@@ -80,7 +106,10 @@ a.livro:hover { color: var(--ambar); }
 
 .capitulo { display: grid; grid-template-columns: minmax(0, 584px) minmax(0, 520px); justify-content: space-between; align-items: start; gap: 48px 80px; }
 .capitulo-luz { display: grid; place-items: center; min-height: 600px; }
-.capitulo-luz .bolinha { --tamanho: 330px; }
+.capitulo-luz .capa { --capa: 300px; }
+.capitulo-luz .capa:not([data-vazia]) { aspect-ratio: auto; }
+.capitulo-luz .capa img { height: auto; }
+.capa-flutuante { position: fixed; z-index: 60; max-width: none; border-radius: 4px; box-shadow: 0 0 0 1px var(--linha), 0 12px 32px rgb(0 0 0 / .45); pointer-events: none; }
 .capitulo-texto { display: grid; gap: 28px; padding-top: 32px; }
 .capitulo-texto h1 { font-size: 58px; }
 .autor { margin-top: 10px; font-size: 23px; }
@@ -111,7 +140,7 @@ body:has(.linha-rolagem) { overflow-x: clip; }
 .linha { position: relative; margin: 0 auto; }
 .linha svg { position: absolute; inset: 0; overflow: visible; }
 .linha .brilho { filter: drop-shadow(0 0 6px rgb(255 160 84 / .5)); }
-.linha .bolinha { --tamanho: 38px; position: absolute; translate: -50% -50%; }
+.linha .capa { --capa: 44px; position: absolute; translate: -50% -50%; }
 .linha-rotulo { position: absolute; width: 160px; translate: -50% 0; color: var(--branco); font-size: 14px; line-height: 17px; text-align: center; text-decoration: none; text-shadow: 0 0 6px var(--noite); }
 .linha-rotulo.acima { translate: -50% -100%; }
 a.linha-rotulo:hover { color: var(--ambar); }
@@ -158,7 +187,7 @@ a.linha-rotulo:hover { color: var(--ambar); }
 .notas { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; margin-top: 56px; }
 .nota { display: grid; grid-template-columns: 84px minmax(0, 640px); gap: 40px; align-items: start; }
 .nota + .nota { margin-top: 72px; }
-.nota .bolinha { --tamanho: 84px; }
+.nota .capa { --capa: 84px; }
 .nota p { margin-top: 12px; }
 .palavras h2 { margin-bottom: 18px; font-size: 34px; }
 .palavras li { padding: 16px 0; border-top: 1px solid var(--linha); font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
@@ -233,7 +262,9 @@ a.linha-rotulo:hover { color: var(--ambar); }
 .barra { display: none; }
 
 @media (max-width: 1100px) {
+  .grade .capa { --capa: 148px; }
   .grade-densa { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .grade-densa .capa { --capa: 116px; }
   .graficos { gap: 72px 40px; }
   .graficos > .grafico { grid-column: span 3; }
   .graficos > .grafico-largo, .graficos > .grafico-medio { grid-column: 1 / -1; }
@@ -242,8 +273,8 @@ a.linha-rotulo:hover { color: var(--ambar); }
   .menu .so-largo, .topo-fim .so-largo { display: none; }
   .topo-fim .so-estreito { display: inline; }
   .capitulo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-  .capitulo-luz .bolinha { --tamanho: 240px; }
   .capitulo-luz { min-height: 420px; }
+  .capitulo-luz .capa { --capa: 230px; }
   .notas { gap: 40px; }
   .nota { grid-template-columns: 84px minmax(0, 1fr); gap: 32px; }
 }
@@ -269,11 +300,13 @@ a.linha-rotulo:hover { color: var(--ambar); }
   .grupo > h2 small { display: block; margin: 8px 0 0; font-size: 18px; line-height: 1.3; }
   .abertura > :first-child { flex-basis: 100%; }
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 20px; margin-top: 56px; }
-  .grade .bolinha { --tamanho: 74px; }
+  .grade .capa { --capa: 132px; }
+  .grade-densa { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 12px; margin-top: 36px; }
+  .grade-densa .capa { --capa: min(104px, calc((100vw - 2 * var(--margem) - 36px) / 3)); }
   .grade .livro { font-size: 16px; }
   .capitulo { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .capitulo-luz { min-height: 320px; }
-  .capitulo-luz .bolinha { --tamanho: 175px; }
+  .capitulo-luz { min-height: 0; padding: 32px 0 56px; }
+  .capitulo-luz .capa { --capa: 180px; }
   .capitulo-texto { padding-top: 0; }
   .estado { font-size: 21px; }
   .caminho { display: block; padding: 0; }
@@ -285,7 +318,7 @@ a.linha-rotulo:hover { color: var(--ambar); }
   .linha-lista { position: relative; display: grid; gap: 56px; margin-top: 56px; padding-left: 36px; }
   .linha-lista::before { content: ""; position: absolute; left: 72px; top: -20px; bottom: -20px; width: 6px; border-radius: 3px; background: var(--branco); }
   .linha-lista a, .linha-lista li > div { position: relative; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 32px; align-items: center; min-height: 56px; color: var(--branco); text-decoration: none; }
-  .linha-lista .bolinha { --tamanho: 56px; justify-self: center; background-color: var(--noite); }
+  .linha-lista .capa { --capa: 56px; justify-self: center; }
   .linha-lista strong { display: block; font-size: 20px; line-height: 1.15; }
   .linha-lista .forte { display: inline; font-size: inherit; }
   .graficos { grid-template-columns: minmax(0, 1fr); gap: 64px; margin-top: 40px; }
@@ -308,7 +341,7 @@ a.linha-rotulo:hover { color: var(--ambar); }
   .so-largo { display: none; }
   .so-estreito { display: inline; }
   .recente { display: grid; justify-items: center; gap: 8px; margin-top: 56px; color: var(--branco); font-size: 18px; text-align: center; text-decoration: none; }
-  .recente .bolinha { --tamanho: 143px; margin-bottom: 40px; }
+  .recente .capa { --capa: 168px; margin-bottom: 36px; }
   .recente b { font-size: 25px; line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
   .recente .forte { display: inline; font-size: inherit; }
   .recente + .grade .livro[data-recente] { display: none; }

@@ -21,12 +21,11 @@ p, li { text-wrap: pretty; }
 .estante .livro { justify-items: start; text-align: left; }
 .estante .livro span:last-child > span { display: block; }
 
-.exemplo { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: center; gap: 48px 88px; margin-top: 40px; }
-.exemplo-luz { display: grid; align-items: center; min-height: 440px; }
-.exemplo-luz .bolinha { --tamanho: 300px; }
+.exemplo { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: center; gap: 48px 88px; margin-top: 80px; }
+.exemplo-luz .capa { --capa: 280px; }
 .exemplo-texto { display: grid; gap: 24px; }
 .exemplo h3 { font-size: 38px; }
-.exemplo .caminho { margin-top: 32px; }
+.exemplo + .caminho { margin-top: 64px; }
 
 .guarda { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; margin-top: 88px; }
 .guarda h3 { margin-bottom: 12px; font-size: 27px; line-height: 1.05; }
@@ -70,7 +69,7 @@ p, li { text-wrap: pretty; }
   .abre h1 { font-size: 60px; }
   .abre-texto > * { max-width: 420px; }
   .exemplo { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
-  .exemplo-luz .bolinha { --tamanho: 200px; }
+  .exemplo-luz .capa { --capa: 200px; }
   .instalar { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -90,9 +89,9 @@ p, li { text-wrap: pretty; }
   .parte > h2, .parte-lado h2 { font-size: 36px; }
   .estante { margin-top: 48px; }
   .exemplo, .guarda, .dados { grid-template-columns: minmax(0, 1fr); }
-  .exemplo { gap: 0; margin-top: 0; }
+  .exemplo { gap: 48px; margin-top: 56px; }
   .guarda { margin-top: 56px; }
-  .exemplo-luz { min-height: 280px; }
+  .exemplo-luz .capa { --capa: 180px; }
   .exemplo h3 { font-size: 30px; }
   .documento { padding-block: 40px 64px; }
   .documento h1 { font-size: 42px; }
