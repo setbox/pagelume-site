@@ -95,6 +95,9 @@
 <p>Abra o Terminal, cole esta linha e aperte Enter:</p>
 <div class="linha-comando"><pre class="comando" tabindex="0" aria-label="Comando para instalar no Mac"><code>curl -fsSL https://setbox.github.io/pagelume-site/instalar.sh | sh</code></pre><button class="bt" type="button" data-copiar hidden>Copiar</button></div>
 <p>Ela instala o Pagelume e já o abre. Serve para Intel e Apple Silicon.</p>
+<p>Se usa o Homebrew, pode instalar por ele:</p>
+<div class="linha-comando"><pre class="comando" tabindex="0" aria-label="Comandos para instalar com o Homebrew no Mac"><code>brew trust setbox/tap
+brew install setbox/tap/pagelume</code></pre><button class="bt" type="button" data-copiar hidden>Copiar</button></div>
 <p>Se preferir, <a href="https://github.com/setbox/pagelume-site/releases/latest/download/pagelume_darwin_all.tar.gz">baixe o arquivo</a>, extraia e rode <code>./pagelume</code> na pasta extraída. Como ele ainda não tem a assinatura da Apple, o Mac pode bloquear: vá em Ajustes do Sistema, Privacidade e Segurança, e escolha Abrir Mesmo Assim.</p>
 </div></details>
 <details class="sistema" id="windows" name="sistema"><summary>Windows</summary><div>
@@ -105,11 +108,15 @@
 <details class="sistema" id="linux" name="sistema"><summary>Linux</summary><div>
 <p>Abra o terminal, cole esta linha e aperte Enter:</p>
 <div class="linha-comando"><pre class="comando" tabindex="0" aria-label="Comando para instalar no Linux"><code>curl -fsSL https://setbox.github.io/pagelume-site/instalar.sh | sh</code></pre><button class="bt" type="button" data-copiar hidden>Copiar</button></div>
+<p>Se usa o Homebrew, pode instalar por ele:</p>
+<div class="linha-comando"><pre class="comando" tabindex="0" aria-label="Comandos para instalar com o Homebrew no Linux"><code>brew trust setbox/tap
+brew install setbox/tap/pagelume</code></pre><button class="bt" type="button" data-copiar hidden>Copiar</button></div>
 <p>Se preferir, baixe o arquivo para <a href="https://github.com/setbox/pagelume-site/releases/latest/download/pagelume_linux_amd64.tar.gz">Intel e AMD</a> ou <a href="https://github.com/setbox/pagelume-site/releases/latest/download/pagelume_linux_arm64.tar.gz">ARM</a>.</p>
 </div></details>
 </div></div></li>
 <li><span class="passos-n" aria-hidden="true">3</span><div><strong>Digite o código</strong><p>Ele aparece em <a href="https://pagelume.setbox.com.br/conectar">Conectar o Kindle</a>, na sua conta, e vale por dez minutos.</p></div></li>
 <li><span class="passos-n" aria-hidden="true">4</span><div><strong>Conecte o cabo</strong><p>Os livros aparecem na sua conta. Nas próximas vezes, basta abrir o aplicativo e ligar o Kindle.</p></div></li>
+<li><span class="passos-n" aria-hidden="true">5</span><div><strong>Mantenha atualizado</strong><p>Para buscar a versão mais nova, feche o aplicativo e rode <code>pagelume update</code> (no Windows, <code>.\pagelume.exe update</code> na pasta dele). Se instalou pelo Homebrew, use <code>brew upgrade pagelume</code>.</p></div></li>
 </ol>
 </div>
 </section>
